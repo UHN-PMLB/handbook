@@ -1,12 +1,12 @@
 # How to upload data to Labguru
 
-Use this guide to add PMLB cases, specimens, models, assay records, and banked stocks. Use the single-record Labguru form for one entry and the collection or Stocks Excel template for a batch. See the [Naming Convention](../naming_convention/index.md) for record IDs and the [Labguru schema](../schema/index.md) for field definitions.
+Use this guide to add PMLB cases, specimens, models, assay records, and banked stocks. Each section below covers adding one record with its Labguru form. To add or update many records at once, see [Import or update records in bulk](#import-or-update-records-in-bulk). See the [Naming Convention](../naming_convention/index.md) for record IDs and the [Labguru schema](../schema/index.md) for field definitions.
 
 !!! note "Create parent records first"
     Follow **Case → Specimen → Model**. Search for the parent before creating a new record. For a model derived from another model, make sure the source model already exists. Assays and stocks can be added once the record they attach to exists.
 
 !!! note "Check required fields where you enter the data"
-    The schema describes what Labguru stores. On a single-record form, check the required markers on that form. In Excel, use the asterisks and header notes in the current template. Leave **System ID** blank for a new collection item and keep the existing ID when updating an item.
+    Labguru marks required fields on each form. The schema describes everything Labguru stores, including optional fields.
 
 ## Add a case if it doesn't exist
 
@@ -30,7 +30,7 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 **Where.** Go to **Dashboard → PMLB Specimen → Add New Specimen**.
 
-**Required fields.** <!-- TODO: Verify the single-record form. --> The Excel template marks `Name`, `sample_class`, `tumor_normal_designation`, `specimen_collection_site`, and `Parent PMLB_case` as required for the specimen record. See the [specimen schema](../schema/index.md#pmlb_specimen).
+**Required fields.** <!-- TODO: Verify the single-record form. --> Labguru marks `Name`, `sample_class`, `tumor_normal_designation`, `specimen_collection_site`, and the parent case as required. See the [specimen schema](../schema/index.md#pmlb_specimen).
 
 **Steps**
 
@@ -38,7 +38,7 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 2. Enter the specimen class, tumor or normal designation, and collection site from the specimen record.
 3. Link the case, save the specimen, and confirm the saved record opens the correct case.
 
-**Linking.** Link to the existing `PMLB_case` record. In Excel, enter the exact case **Name** or **SysID** in `Parent PMLB_case`. <!-- TODO: Confirm how to select the case in the form. -->
+**Linking.** Select the existing `PMLB_case` record as the specimen's parent. <!-- TODO: Confirm how to select the case in the form. -->
 
 ## Add an organoid model
 
@@ -46,15 +46,15 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 **Where.** Go to **Dashboard → PMLB Organoid → Add New Organoid**.
 
-**Required fields.** <!-- TODO: Verify the single-record form. --> The Excel template marks `Name`, `sample_class`, and `Parent PMLB_specimen` as required for the model record. It also includes `organoid_PPID` and `primary_study_name`. See the [organoid schema](../schema/index.md#pmlb_organoid).
+**Required fields.** <!-- TODO: Verify the single-record form. --> Labguru marks `Name`, `sample_class`, and the parent specimen as required. The form also has `organoid_PPID` and `primary_study_name`. See the [organoid schema](../schema/index.md#pmlb_organoid).
 
 **Steps**
 
 1. Search for the full model ID to check whether it already exists. Enter the model ID as the name, for example `PHLC0053.TXO1`. See the [Naming Convention](../naming_convention/index.md) for model and sample ID formats.
-2. Set the sample class. The Excel dropdown uses `PO` for patient-derived organoids and `XO` for xenograft-derived organoids. <!-- TODO: Confirm the form labels and what to enter in `organoid_PPID` and `primary_study_name`. -->
+2. Set the sample class: `PO` for patient-derived organoids or `XO` for xenograft-derived organoids. <!-- TODO: Confirm the form labels and what to enter in `organoid_PPID` and `primary_study_name`. -->
 3. Link the specimen. For an XDO, enter the source xenograft’s model ID in `source_xenograft_modeID`. Save and check the specimen and source details on the saved record.
 
-**Linking.** In Excel, enter the specimen record’s exact **Name** or **SysID** in `Parent PMLB_specimen`. The column is marked required with no XDO exception shown. The workbook also has a separate `Parent PMLB_xenograft` column that accepts the source xenograft’s **Name** or **SysID**. <!-- TODO: Confirm when PMLB fills this separate parent link and how staff select both records in the form. -->
+**Linking.** Select the source specimen as the organoid's parent. This is required for every organoid, including XDOs. Labguru also has a separate `Parent PMLB_xenograft` link for an XDO's source xenograft. <!-- TODO: Confirm when PMLB fills this separate parent link and how staff select both records in the form. -->
 
 ## Add a xenograft model
 
@@ -97,27 +97,32 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 **Before you start.** Confirm the model exists and match each vial label to its passage, box, and position on the freezing or transfer sheet.
 
-**Where.** For one vial, open the model record and choose **Add Stock**. For a batch, use the Excel template from **Storage → Stocks → Import**.
+**Where.** Open the model record and choose **Add Stock**. To add many vials at once, see [Import or update records in bulk](#import-or-update-records-in-bulk).
 
-**Required fields.** The Stocks template marks `Stock name`, `Inventory collection`, and `collection_protocol` as required. Its notes also require a box or storage location. <!-- TODO: Verify the single-vial form and which collection protocol to select for each PMLB banking workflow. --> See the [Labguru schema](../schema/index.md) for model-level fields such as `PMLB_banked_location`, `PMLB_banked_date`, and `PMLB_banked_by`.
+**Required fields.** Labguru marks `Stock name`, `Inventory collection`, and `collection_protocol` as required, and each stock needs a box or storage location. <!-- TODO: Verify the single-vial form and which collection protocol to select for each PMLB banking workflow. --> See the [Labguru schema](../schema/index.md) for model-level fields such as `PMLB_banked_location`, `PMLB_banked_date`, and `PMLB_banked_by`.
 
 **Steps**
 
 1. Enter the stock name and set the stock type to **Vial** when recording a vial. Record the passage and collection protocol.
-2. For a batch, enter one row per vial. Select the model’s collection and enter the existing model’s **SysID** in `Inventory item sysID`. Leave **Stock ID** blank for a new vial.
-3. Enter the exact **Box name** and numeric **Stock position** for each boxed vial. Confirm the box and slot against the physical inventory before saving or importing. A box name that doesn’t match an existing box can create a new one.
-4. Check the saved or imported stock records against the inventory sheet, including the model, vial count, box, and position.
+2. Choose the box and position for the vial. Confirm the box and slot against the physical inventory before saving.
+3. Save and check the stock record against the inventory sheet, including the model, box, and position.
 
-**Linking.** **Inventory item sysID** identifies the parent model. **Stock ID** identifies an individual vial and is used when updating that vial.
+**Linking.** A stock added from a model record is linked to that model.
 
 ## Import or update records in bulk
 
-Use the collection’s Excel template to **add new records**. To **change existing records**, export the affected records, edit the workbook, and re-import it.
+Use this when you have many records to add or change at once. Labguru provides an Excel template for each collection and for stocks.
+To **add new records**, fill in the template and import it. To **change existing records**, export them, edit the workbook, and re-import it.
+
+!!! note "Required columns"
+    Required columns are marked with an asterisk in the template, and header notes explain what each column accepts.
 
 ### Add new records
 
-1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page) or the **Stocks** page.
-2. Enter one row per new record and preserve the column headers. Leave **System ID** blank for new cases, specimens, and models. Leave **Stock ID** blank for new vials and enter the existing model’s **SysID** in `Inventory item sysID` to link each vial.
+1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page), or from **Storage → Stocks → Import** for vials.
+2. Enter one row per new record and preserve the column headers. Leave **System ID** blank for new cases, specimens, and models.
+    - **Parent links:** enter the parent's exact **Name** or **SysID** in the parent column (`Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, and `Parent PMLB_xenograft` for an XDO's source xenograft).
+    - **Vials:** leave **Stock ID** blank, enter the existing model’s **SysID** in `Inventory item sysID`, and enter the exact **Box name** and numeric **Stock position**. A box name that doesn’t match an existing box can create a new one.
 3. Upload the workbook from the same page. Review the import summary and verify the IDs, parent links, and storage positions as applicable. When creating parent and child records in separate imports, verify the parent import before starting the child import.
 
 ### Update existing records

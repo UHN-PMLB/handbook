@@ -39,9 +39,9 @@ Columns:
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique identifier | |
 | name | Yes | string | Case name | |
-| case_PPID | Yes | string | Patient PPID | |
+| case_PPID | No | string | Patient PPID | |
 | stem_PPID | No | string | Stem PPID if applicable | |
-| primary_study_id | Yes | string | Study ID | |
+| primary_study_id | No | string | Study ID | |
 | sex | Yes | categorical | Male/Female/Other | Male, Female |
 | oncotree_code | Yes | string | Oncotree cancer code | Oncotree codes |
 | primary_tumor_site | Yes | string | Tumor site | |
@@ -51,6 +51,7 @@ Columns:
 | ethnicity_self_assessed | No | string | Self-reported | |
 | ethnicity_genome | No | string | Genomic inferred | |
 | alias.id | No | string | Alternate identifier | |
+| patient_ID | No | numeric | Patient number | |
 
 ---
 
@@ -69,7 +70,7 @@ Columns:
 | tumor_normal_designation | Yes | categorical | Tumor/Normal | Tumor, Normal |
 | primary_recurrence_metastasis | No | categorical | Clinical designation | Primary, Recurrence, Metastasis |
 | TNM_stage | No | string | TNM staging | |
-| specimen_collection_site | No | string | Collection site | |
+| specimen_collection_site | Yes | categorical | Collection site | Abdomen, Adrenal Gland, Ampulla of Vater, Ascites, Axillary Node, Biliary Duct, Brain, Breast, Chest Wall, Colon, Duodenum, Esophagus, GE Junction, Gastric, Liver, Lung, Lymph Node, Mesothelium, NA, Neck, Omentum, Oral, Ovary, Pancreas, Peritoneum, Pleural Fluid, Rectum, blood, update |
 | specimen_collection_date | No | date | yyyy-mm-dd | |
 | procedure | No | string | Collection procedure | |
 | distributed_specimen_label | No | string | Label | |
@@ -93,8 +94,8 @@ Columns:
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique organoid ID | |
 | name | Yes | string | Organoid name | |
-| organoid_PPID | Yes | string | Organoid PPID | |
-| primary_study_name | Yes | string | Study name | |
+| organoid_PPID | No | string | Organoid PPID | |
+| primary_study_name | No | string | Study name | |
 | associate_studies | No | string | Related studies | |
 | alias.id | No | string | Alternate ID | |
 | sample_class | Yes | categorical | Sample class | |
@@ -114,6 +115,9 @@ Columns:
 | passage_interval(day) | No | numeric | Days | |
 | culture_note | No | text | Notes | |
 | long_term_organoid | No | categorical | Stored long term | Yes/No |
+| stock_T1_passage# … stock_T10_passage# | No | numeric | Passage number of each stock (T1–T10) | |
+| Tier1 | No | categorical | Tier 1 model | Y, N, NA |
+| model_category | No | categorical | Model category | DNI, long-term, short-term, pending |
 | PMLB_banked_status | No | categorical | Banking status | Banked, Not Banked |
 | PMLB_banked_location | No | string | Location | |
 | PMLB_banked_comments | No | text | Notes | |
