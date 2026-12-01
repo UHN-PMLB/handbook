@@ -1,6 +1,6 @@
 # How to upload data to Labguru
 
-Use this guide to add PMLB cases, specimens, models, assay records, and banked stocks. Each section below covers adding one record with its Labguru form. To add or update many records at once, see [Import or update records in bulk](#import-or-update-records-in-bulk). See the [Naming Convention](../naming_convention/index.md) for record IDs and the [Labguru schema](../schema/index.md) for field definitions.
+Use this guide to add PMLB cases, specimens, models, assay records, and banked stocks. Each section below covers adding one record with its Labguru form. To add or update many records at once, see [Bulk import or update records](#bulk-import-or-update-records-cases-specimens-models). See the [Naming Convention](../naming_convention/index.md) for record IDs and the [Labguru schema](../schema/index.md) for field definitions.
 
 !!! note "Create parent records first"
     Follow **Case → Specimen → Model**. Search for the parent before creating a new record. For a model derived from another model, make sure the source model already exists. Assays and stocks can be added once the record they attach to exists.
@@ -93,40 +93,57 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 **Linking.** Select the parent appropriate to the assay. <!-- TODO: Verify the parent choices and how to enter the link for each collection. -->
 
-## Add banked inventory
+## Inventory
 
-**Before you start.** Confirm the model exists and match each vial label to its passage, box, and position on the freezing or transfer sheet.
+Inventory records are the physical vials (stocks) banked for a model. Each vial has its own **Stock ID**, Labguru's system ID for that vial.
 
-**Where.** Open the model record and choose **Add Stock**. To add many vials at once, see [Import or update records in bulk](#import-or-update-records-in-bulk).
+### Add new inventory
+
+**Before you start.** Check that the case, specimen, and model the vials belong to already exist. If they don't, add them first using the steps above. Match each vial label to its passage, box, and position on the freezing or transfer sheet.
 
 **Required fields.** Labguru marks `Stock name`, `Inventory collection`, and `collection_protocol` as required, and each stock needs a box or storage location. <!-- TODO: Verify the single-vial form and which collection protocol to select for each PMLB banking workflow. --> See the [Labguru schema](../schema/index.md) for model-level fields such as `PMLB_banked_location`, `PMLB_banked_date`, and `PMLB_banked_by`.
 
-**Steps**
+**Add individually**
 
-1. Enter the stock name and set the stock type to **Vial** when recording a vial. Record the passage and collection protocol.
-2. Choose the box and position for the vial. Confirm the box and slot against the physical inventory before saving.
-3. Save and check the stock record against the inventory sheet, including the model, box, and position.
+1. Open the model record and choose **Add Stock**.
+2. Enter the stock name and set the stock type to **Vial**. Record the passage and collection protocol.
+3. Choose the box and position for the vial. Confirm the box and slot against the physical inventory before saving.
+4. Save and check the stock record against the inventory sheet. A stock added from a model record is linked to that model.
 
-**Linking.** A stock added from a model record is linked to that model.
+**Bulk add**
 
-## Import or update records in bulk
+1. Download the Stocks template from **Storage → Stocks → Import**. <!-- TODO: Link the Stocks Excel template here once it is added to the handbook. -->
+2. Enter one row per vial and keep the column headers. Leave **Stock ID** blank for every new vial.
+3. Enter the existing model’s **SysID** in `Inventory item sysID` to link each vial to its model.
+4. Enter the exact **Box name** and numeric **Stock position**. A box name that doesn’t match an existing box can create a new one.
+5. Import the file from the same page, then check the import summary and the new vials’ boxes and positions.
 
-Use this when you have many records to add or change at once. Labguru provides an Excel template for each collection and for stocks.
-To **add new records**, fill in the template and import it. To **change existing records**, export them, edit the workbook, and re-import it.
+### Bulk update existing inventory
+
+Use this when vials change, for example when they move from a temporary location to the biobank. We recommend a bulk update:
+
+1. Go to **Storage → Stocks**, select the vials, and choose **Export** to download the current inventory. Keep an untouched copy.
+2. Find the vials that need changing.
+3. In a working copy, change only the location (box and position).
+4. Keep each vial’s **Stock ID** unchanged. This is why you download the current inventory first: the Stock ID tells Labguru which vial to update.
+5. Re-import the file from **Storage → Stocks** using **Import/Update**, then check that the new locations match where the vials physically are.
+
+## Bulk import or update records (cases, specimens, models)
+
+Use this when you have many cases, specimens, or models to add or change at once. Labguru provides an Excel template for each collection. For vials, see [Inventory](#inventory).
 
 !!! note "Required columns"
     Required columns are marked with an asterisk in the template, and header notes explain what each column accepts.
 
 ### Add new records
 
-1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page), or from **Storage → Stocks → Import** for vials.
-2. Enter one row per new record and preserve the column headers. Leave **System ID** blank for new cases, specimens, and models.
-    - **Parent links:** enter the parent's exact **Name** or **SysID** in the parent column (`Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, and `Parent PMLB_xenograft` for an XDO's source xenograft).
-    - **Vials:** leave **Stock ID** blank, enter the existing model’s **SysID** in `Inventory item sysID`, and enter the exact **Box name** and numeric **Stock position**. A box name that doesn’t match an existing box can create a new one.
-3. Upload the workbook from the same page. Review the import summary and verify the IDs, parent links, and storage positions as applicable. When creating parent and child records in separate imports, verify the parent import before starting the child import.
+1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page).
+2. Enter one row per new record and keep the column headers. Leave **System ID** blank for new records.
+3. Enter the parent's exact **Name** or **SysID** in the parent column: `Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, and `Parent PMLB_xenograft` for an XDO's source xenograft.
+4. Import the file from the same page. Check the import summary and verify the IDs and parent links. When creating parent and child records in separate imports, check the parent import before starting the child import.
 
 ### Update existing records
 
-1. Select the records to change in the relevant collection or **Storage → Stocks**. Choose **Export** and keep an untouched copy of the fresh export.
-2. Edit only the intended values in a working copy. Keep the exported **System ID** for each collection record or **Stock ID** for each vial. Preserve the column headers. Values submitted in the workbook can overwrite values currently in Labguru.
-3. Re-import the workbook from the same page using **Import/Update**. Review the import summary and check the updated records. If stocks moved, verify their actual box and position.
+1. Select the records to change in the relevant collection and choose **Export**. Keep an untouched copy of the export.
+2. Edit only the values you need to change in a working copy. Keep each record’s **System ID** and the column headers. Values in the file can overwrite values currently in Labguru.
+3. Re-import the file from the same collection using **Import/Update**. Check the import summary and the updated records.
