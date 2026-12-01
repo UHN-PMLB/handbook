@@ -21,7 +21,7 @@ For how these records link to each other, see the [Labguru overview](../index.md
 - **`name`**: the record's name in Labguru.
 - **Parent link**: organoids and xenografts link to their parent `PMLB_specimen`, and specimens link to their `PMLB_case`.
 - **`sample_class`** (organoid/xenograft): the model code, such as `PO`, `XO` or `OX`.
-- **`source_xenograft_modeID`** (organoid) and **`source_organoid_modeID`** (xenograft): for XDO and ODX models, the ID of the source model.
+- **Source model links**: an XDO links to its source xenograft through `Parent PMLB_xenograft`, and an ODX links to its source organoid through `Parent PMLB_organoid`.
 
 Columns:  
 - **Required**: Is this field mandatory? (`Yes/No`)  
@@ -87,7 +87,7 @@ Columns:
 
 ## PMLB_organoid
 
-**Parent:** `PMLB_specimen`  
+**Parent:** `PMLB_specimen`; also `PMLB_xenograft` for an XDO  
 **Children:** `growth_assay`, `pathogen_assay`, `flow_assay`, `STR_assay`, `histology_assay`, `WGS`, `WES`, `RNAseq`, `ATAC`
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
@@ -99,7 +99,7 @@ Columns:
 | associate_studies | No | string | Related studies | |
 | alias.id | No | string | Alternate ID | |
 | sample_class | Yes | categorical | Sample class | |
-| source_xenograft_modeID | No | string | Source xenograft model ID | |
+| source_xenograft_modeID | No | string | Outdated: use `Parent PMLB_xenograft` instead | |
 | source_xenograft_passage | No | numeric | Passage number | |
 | source_xenograft_collection_date | No | date | yyyy-mm-dd | |
 | source_xenograft_collection_note | No | text | Notes | |
@@ -131,7 +131,7 @@ Columns:
 
 ## PMLB_xenograft
 
-**Parent:** `PMLB_specimen`  
+**Parent:** `PMLB_specimen`; also `PMLB_organoid` for an ODX  
 **Children:** `pathogen_assay`, `STR_assay`, `histology_assay`, `WGS`, `WES`, `RNAseq`, `ATAC`
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
@@ -143,7 +143,7 @@ Columns:
 | associate_studies | No | string | Related studies | |
 | alias.id | No | string | Alternate ID | |
 | sample_class | Yes | categorical | Sample class | |
-| source_organoid_modeID | No | string | Source organoid model ID | |
+| source_organoid_modeID | No | string | Outdated: use `Parent PMLB_organoid` instead | |
 | source_organoid_passage | No | numeric | Passage number | |
 | source_organoid_collection_date | No | date | yyyy-mm-dd | |
 | sample_SNAP_status | No | categorical | SNAP frozen | Yes/No |

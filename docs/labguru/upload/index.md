@@ -52,9 +52,9 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 1. Search for the full model ID to check whether it already exists. Enter the model ID as the name, for example `PHLC0053.TXO1`. See the [Naming Convention](../naming_convention/index.md) for model and sample ID formats.
 2. Set the sample class: `PO` for patient-derived organoids or `XO` for xenograft-derived organoids. <!-- TODO: Confirm the form labels and what to enter in `organoid_PPID` and `primary_study_name`. -->
-3. Link the specimen. For an XDO, enter the source xenograft’s model ID in `source_xenograft_modeID`. Save and check the specimen and source details on the saved record.
+3. Select the source specimen in **Parent PMLB_specimen**. For an XDO, also select the source xenograft in **Parent PMLB_xenograft**. Save and check the specimen and xenograft links on the saved record.
 
-**Linking.** Select the source specimen as the organoid's parent. This is required for every organoid, including XDOs. Labguru also has a separate `Parent PMLB_xenograft` link for an XDO's source xenograft. <!-- TODO: Confirm when PMLB fills this separate parent link and how staff select both records in the form. -->
+**Linking.** `Parent PMLB_specimen` is required for every organoid, including XDOs. For an XDO, `Parent PMLB_xenograft` links it to its source xenograft.
 
 ## Add a xenograft model
 
@@ -68,9 +68,9 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 1. Search for the model ID to check for an existing record. Enter the model ID as the name, following the [Naming Convention](../naming_convention/index.md).
 2. Complete the required fields from the xenograft record. <!-- TODO: Confirm the sample class options and the expected PPID, study, and host strain values. -->
-3. Link the specimen. For an ODX, record the source organoid’s model ID. Save and verify the source details.
+3. Select the source specimen in **Parent PMLB_specimen**. For an ODX, also select the source organoid in **Parent PMLB_organoid**. Save and check the specimen and organoid links on the saved record.
 
-**Linking.** The specimen is the model’s source record. For an ODX, enter the source model ID in `source_organoid_modeID`. <!-- TODO: Confirm the specimen selector and whether the form has a separate parent organoid link. -->
+**Linking.** `Parent PMLB_specimen` is required for every xenograft, including ODXs. For an ODX, `Parent PMLB_organoid` links it to its source organoid.
 
 ## Add assay or sequencing records
 
@@ -139,7 +139,7 @@ Use this when you have many cases, specimens, or models to add or change at once
 
 1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page).
 2. Enter one row per new record and keep the column headers. Leave **System ID** blank for new records.
-3. Enter the parent's exact **Name** or **SysID** in the parent column: `Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, and `Parent PMLB_xenograft` for an XDO's source xenograft.
+3. Enter the parent's exact **Name** or **SysID** in the parent column: `Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, `Parent PMLB_xenograft` for an XDO's source xenograft, and `Parent PMLB_organoid` for an ODX's source organoid.
 4. Import the file from the same page. Check the import summary and verify the IDs and parent links. When creating parent and child records in separate imports, check the parent import before starting the child import.
 
 ### Update existing records

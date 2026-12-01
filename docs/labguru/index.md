@@ -26,8 +26,7 @@ Models can also be derived from each other:
 ### Trace an organoid back to its case
 
 Follow the organoid's specimen link to the case.
-For an XDO, use the source xenograft record (`source_xenograft_modeID` on the
-organoid) to trace its derivation.
+For an XDO, follow its `Parent PMLB_xenograft` link to the source xenograft to trace its derivation.
 
 ## Where assay records attach
 
