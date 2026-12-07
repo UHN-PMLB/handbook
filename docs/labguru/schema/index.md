@@ -9,6 +9,7 @@ Use it when preparing data to upload, to check that your file has the right colu
 |---|---|
 | [`PMLB_case`](#pmlb_case) | Case-level (patient) information |
 | [`PMLB_specimen`](#pmlb_specimen) | Material collected from a case |
+| [Organoid tissue processing](#organoid-tissue-processing) | How a specimen was processed for organoid culture |
 | [`PMLB_organoid`](#pmlb_organoid) | Organoid model record |
 | [Organoid media](#organoid-media) | Organoid propagation records for each medium |
 | [`PMLB_xenograft`](#pmlb_xenograft) | Xenograft model record |
@@ -84,6 +85,32 @@ Columns:
 | specimen_volume(mL) | No | numeric | Volume in mL | |
 | cell_yield(x10^6) | No | numeric | Cell count in million | |
 | specimen_comment | No | text | Free text | |
+
+---
+
+## Organoid tissue processing
+
+Records how a specimen was processed for organoid culture.
+
+**Parent:** `PMLB_specimen` (required)
+
+| Field | Required | Field Type | Input Hint | Permissible Values |
+|-------|----------|------------|------------|--------------------|
+| sysid | Yes | string | Unique ID (assigned by Labguru) | |
+| name | Yes | string | Record name | |
+| processor | No | string | Person who processed the tissue | |
+| date | No | date | yyyy-mm-dd | |
+| SNAP_status | No | categorical | Snap-frozen sample made | Y, N |
+| SNAP_comment | No | text | Any comments, such as if the SNAP is in other labs | |
+| histology_id | No | string | Histology ID | |
+| histology_comment | No | text | Any comments, such as if the histology is in other labs | |
+| sample_type | No | categorical | Sample type | PDX, patient_biopsy, patient_fluid, patient_tissue |
+| weight (g) | No | numeric | Weight in grams | |
+| volume (ml) | No | numeric | Volume in ml | |
+| cell_yield(x10^6) | No | numeric | Cells × 10^6 | |
+| viability (pct) | No | numeric | Percent viable | |
+| specimen_label | No | string | Specimen label | |
+| pdx_implantation | No | categorical | Tissue was also implanted into a mouse (PDX) | Y, N, NA |
 
 ---
 
