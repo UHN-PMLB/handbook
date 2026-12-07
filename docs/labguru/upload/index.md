@@ -72,26 +72,40 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 
 **Linking.** `Parent PMLB_specimen` is required for every xenograft, including ODXs. For an ODX, `Parent PMLB_organoid` links it to its source organoid.
 
-## Add assay or sequencing records
+## Add assay records
 
-**Before you start.** Find the specimen, organoid, or xenograft that the result belongs to. Confirm the passage where applicable.
+**Before you start.** Find the organoid or xenograft that the result belongs to, and confirm the passage.
 
-**Where.** Open the collection for the assay or sequencing method. <!-- TODO: Confirm the collection names and click paths. -->
+**Where.** Open the collection for the assay. <!-- TODO: Confirm the collection names and click paths. -->
 
-**Required fields.** Use the following field list to prepare the assay data. <!-- TODO: Verify the required markers for each form and import template. -->
+**Required fields.** Labguru marks `Name` and **Parent PMLB_organoid** as required. We recommend also filling in the fields below.
 
 | Collection | Fields to check |
 | --- | --- |
 | [Flow](../schema/index.md#flow_assay), [growth](../schema/index.md#growth_assay), [histology](../schema/index.md#histology_assay), [STR](../schema/index.md#str_assay) | `name`, `passage_number`, assay-specific date |
 | [Pathogen assay](../schema/index.md#pathogen_assay) | `name`, `passage_number`, `pathogen_assay_type`, `pathogen_assay_date` |
-| [RNAseq, WES, ATAC, WGS](../schema/index.md#omics-rnaseq-wes-atac-wgs) | `name` |
 
 **Steps**
 
-1. Open a new record in the relevant collection. Enter the assay or sequencing information from the source data.
-2. Link the record to the correct specimen or model. Save and check the link and passage on the saved record.
+1. Open a new record in the relevant collection. Enter the assay information from the source data.
+2. Link the record to the correct model. Save and check the link and passage on the saved record.
 
-**Linking.** Select the parent appropriate to the assay. <!-- TODO: Verify the parent choices and how to enter the link for each collection. -->
+**Linking.** Every assay needs a **Parent PMLB_organoid**. Histology, pathogen, and STR records can also link to a **Parent PMLB_xenograft**. <!-- TODO: Verify how to enter the link for each collection. -->
+
+## Add omics records
+
+**Before you start.** Find the specimen, organoid, or xenograft that was sequenced.
+
+**Where.** Open the collection for the sequencing type: RNAseq, WES, ATAC, or WGS (titled **WG** in Labguru). <!-- TODO: Confirm the collection names and click paths. -->
+
+**Required fields.** Only `Name` is required. The forms share most fields, but WES has extra ones. See the [omics schema](../schema/index.md#omics-rnaseq-wes-atac-wgs).
+
+**Steps**
+
+1. Open a new record in the relevant collection. Enter the sequencing information from the source data.
+2. Link the record to the sequenced specimen, organoid, or xenograft. Save and check the link on the saved record.
+
+**Linking.** Select the parent in **Parent PMLB_specimen**, **Parent PMLB_organoid**, or **Parent PMLB_xenograft**. All three are optional, but link the record to whatever was sequenced.
 
 ## Inventory
 
