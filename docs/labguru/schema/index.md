@@ -10,6 +10,7 @@ Use it when preparing data to upload, to check that your file has the right colu
 | [`PMLB_case`](#pmlb_case) | Case-level (patient) information |
 | [`PMLB_specimen`](#pmlb_specimen) | Material collected from a case |
 | [`PMLB_organoid`](#pmlb_organoid) | Organoid model record |
+| [Organoid media](#organoid-media) | Organoid propagation records for each medium |
 | [`PMLB_xenograft`](#pmlb_xenograft) | Xenograft model record |
 | [Assays](#flow_assay) | Flow, growth, histology, pathogen, STR |
 | [Omics](#omics-rnaseq-wes-atac-wgs) | RNAseq, WES, ATAC, WGS |
@@ -127,6 +128,38 @@ Columns:
 | deposit_distribution_permission | No | categorical | Permission flag | Yes/No |
 | tumor_normal_designation | No | categorical | Tumor/Normal | |
 | organoid_comment | No | text | Notes | |
+
+---
+
+## Organoid media
+
+Each medium has its own collection, for example **organoid propagation B39**, **O63 (SB)**, **O63 (SB) NRG1**, and **O63 (SB) W R**. All media share the same passage fields. The O63 forms also have product fields.
+
+**Parent:** `PMLB_organoid` (required)
+
+### Shared fields (all media)
+
+| Field | Required | Field Type | Input Hint | Permissible Values |
+|-------|----------|------------|------------|--------------------|
+| sysid | Yes | string | Unique ID (assigned by Labguru) | |
+| name | Yes | string | Record name | |
+| p1_date … p10_date | No | date | Date of each passage (p1–p10) | |
+| p1_note … p10_note | No | categorical | Outcome of each passage | fail, success |
+| p1_ratio … p10_ratio | No | string | Split ratio from the previous passage (e.g. p0:p1 for `p1_ratio`) | |
+
+### Extra fields (O63 media only)
+
+<!-- TODO: Ask Guanqiao whether the O63 product fields are used. -->
+
+| Field | Required | Field Type | Input Hint | Permissible Values |
+|-------|----------|------------|------------|--------------------|
+| Manufacturer | Yes | categorical | Select from the list | |
+| Catalog number | Yes | string | Maximum 50 characters | |
+| Web page | No | string | Product link | |
+| Size | No | numeric | Amount, with a unit (e.g. Kg) | |
+| Units remarks | No | string | Notes on units | |
+| Price | No | numeric | Amount, with a currency | |
+| Description | No | text | Notes | |
 
 ---
 
