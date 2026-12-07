@@ -84,7 +84,7 @@ Use this guide to add PMLB cases, specimens, models, assay records, and banked s
 | --- | --- |
 | [Flow](../schema/index.md#flow_assay), [growth](../schema/index.md#growth_assay), [histology](../schema/index.md#histology_assay), [STR](../schema/index.md#str_assay) | `name`, `passage_number`, assay-specific date |
 | [Pathogen assay](../schema/index.md#pathogen_assay) | `name`, `passage_number`, `pathogen_assay_type`, `pathogen_assay_date` |
-| [ATAC, RNAseq, WGS, WES](../schema/index.md#atac-rnaseq-wgs-wes) | `name`, `passage_number`, `library_kit`, `sequencing_platform`, `read_length`, `single_or_paired_end` |
+| [RNAseq, WES, ATAC, WGS](../schema/index.md#omics-rnaseq-wes-atac-wgs) | `name` |
 
 **Steps**
 

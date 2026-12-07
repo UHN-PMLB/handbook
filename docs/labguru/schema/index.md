@@ -11,7 +11,8 @@ Use it when preparing data to upload, to check that your file has the right colu
 | [`PMLB_specimen`](#pmlb_specimen) | Material collected from a case |
 | [`PMLB_organoid`](#pmlb_organoid) | Organoid model record |
 | [`PMLB_xenograft`](#pmlb_xenograft) | Xenograft model record |
-| [Assays](#flow_assay) | Flow, growth, histology, pathogen, STR, ATAC/RNAseq/WGS/WES |
+| [Assays](#flow_assay) | Flow, growth, histology, pathogen, STR |
+| [Omics](#omics-rnaseq-wes-atac-wgs) | RNAseq, WES, ATAC, WGS |
 
 For how these records link to each other, see the [Labguru overview](../index.md).
 
@@ -164,14 +165,14 @@ Columns:
 
 ## flow_assay
 
-**Parent:** `PMLB_organoid`
+**Parent:** `PMLB_organoid` (required)
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique ID | |
 | name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
-| flow_assay_date | Yes | date | yyyy-mm-dd | |
+| passage_number | No | integer | Passage | |
+| flow_assay_date | No | date | yyyy-mm-dd | |
 | flow_assay_technician | No | string | Technician | |
 | CD326 | No | numeric | Expression | |
 | mH2K | No | numeric | Expression | |
@@ -182,15 +183,15 @@ Columns:
 
 ## growth_assay
 
-**Parent:** `PMLB_organoid`
+**Parent:** `PMLB_organoid` (required)
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique ID | |
 | name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
+| passage_number | No | integer | Passage | |
 | doubling_rate | No | numeric | Rate | |
-| growth_assay_date | Yes | date | yyyy-mm-dd | |
+| growth_assay_date | No | date | yyyy-mm-dd | |
 | growth_assay_technician | No | string | Technician | |
 | growth_assay_comment | No | text | Notes | |
 
@@ -198,14 +199,14 @@ Columns:
 
 ## histology_assay
 
-**Parent:** `PMLB_organoid`, `PMLB_xenograft`
+**Parent:** `PMLB_organoid` (required), `PMLB_xenograft`
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique ID | |
 | name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
-| histology_assay_date | Yes | date | yyyy-mm-dd | |
+| passage_number | No | integer | Passage | |
+| histology_assay_date | No | date | yyyy-mm-dd | |
 | block_number | No | string | Block ID | |
 | histology_results | No | text | Results | |
 | IHC | No | string | Immunohistochemistry | |
@@ -216,32 +217,32 @@ Columns:
 
 ## pathogen_assay
 
-**Parent:** `PMLB_organoid`, `PMLB_xenograft`
+**Parent:** `PMLB_organoid` (required), `PMLB_xenograft`
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique ID | |
 | name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
+| passage_number | No | integer | Passage | |
 | pathogen_assay_order_number | No | string | Order number | |
-| pathogen_assay_type | Yes | string | Type | |
-| pathogen_assay_date | Yes | date | yyyy-mm-dd | |
+| pathogen_assay_type | No | categorical | Type | 9_clear, c.bovis, mycoplasma, others |
+| pathogen_assay_date | No | date | yyyy-mm-dd | |
 | pathogen_assay_technician | No | string | Technician | |
-| pathogen_result | No | string | Result | |
+| pathogen_result | No | categorical | Result (Labguru spells borderline as `boardline`) | NA, boardline, negative |
 | pathogen_assay_comment | No | text | Notes | |
 
 ---
 
 ## STR_assay
 
-**Parent:** `PMLB_organoid`, `PMLB_xenograft`
+**Parent:** `PMLB_organoid` (required), `PMLB_xenograft`
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
 | sysid | Yes | string | Unique ID | |
 | name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
-| STR_assay_date | Yes | date | yyyy-mm-dd | |
+| passage_number | No | integer | Passage | |
+| STR_assay_date | No | date | yyyy-mm-dd | |
 | control | No | string | Control used | |
 | control_type | No | string | Control type | |
 | %match | No | numeric | Match percentage | |
@@ -250,30 +251,50 @@ Columns:
 
 ---
 
-## ATAC / RNAseq / WGS / WES
+## Omics (RNAseq / WES / ATAC / WGS)
 
-**Parent:** `PMLB_specimen`, `PMLB_organoid`, `PMLB_xenograft`
+**Parent:** `PMLB_specimen`, `PMLB_organoid`, `PMLB_xenograft` (all optional)
+
+The four omics forms share most fields. Shared fields are listed first, followed by the extra fields on each form.
+
+### Shared fields
 
 | Field | Required | Field Type | Input Hint | Permissible Values |
 |-------|----------|------------|------------|--------------------|
-| sysid | Yes | string | Unique ID | |
-| name | Yes | string | Assay name | |
-| passage_number | Yes | integer | Passage | |
-| library_kit | Yes | string | Library prep kit | |
-| sequencing_platform | Yes | string | Platform used | Illumina, etc. |
+| sysid | Yes | string | Unique ID (assigned by Labguru) | |
+| name | Yes | string | Record name | |
+| passage_number | No | integer | Passage | |
+| library_kit | No | string | Library prep kit | |
+| sequencing_platform | No | string | Platform used | |
 | sequencing_company | No | string | Vendor | |
 | quote_number | No | string | Quote reference | |
 | expected_depth | No | numeric | Expected sequencing depth | |
 | actual_depth | No | numeric | Achieved sequencing depth | |
-| humam_genome_depth | No | numeric | Coverage | |
-| read_length | Yes | numeric | Read length | |
-| single_or_paired_end | Yes | categorical | PE/SE | Single-end, Paired-end |
-| sequencing_submitter | No | string | Person | |
+| human_genome_depth | No | numeric | Coverage (spelled `humam_genome_depth` on the ATAC form) | |
+| read_length | No | numeric | Read length | |
+| single_or_paired_end | No | categorical | Single- or paired-end | se, pe (WES: NA, paired, single) |
+| sequencing_submitter | No | string | Person who submitted the sample for sequencing | |
 | sequencing_submission_date | No | date | yyyy-mm-dd | |
-| sequence_pass_qc | No | categorical | QC flag | Pass/Fail |
+| sequence_pass_qc | No | categorical | QC flag | Y, N, NA |
 | fastq_directory | No | string | Directory | |
 | fastq_path | No | string | Path | |
 | sequence_sample_id | No | string | Sample ID | |
 
----
+### Extra fields by type
 
+| Type | Field | Field Type | Input Hint | Permissible Values |
+|------|-------|------------|------------|--------------------|
+| RNAseq | omics_type | categorical | Omics type | RNASeq |
+| RNAseq | batch_info | string | Batch information | |
+| RNAseq, ATAC, WGS | note | text | Notes | |
+| WES | public_database | string | Public database name | |
+| WES | public_database_sample_name | string | Sample name in the public database | |
+| WES | public_database_sample_accession | string | Sample accession in the public database | |
+| WES | mouse_id | string | Mouse ID for a xenograft | |
+| WES | DOI | string | e.g. `https://doi.org/10.1158/0008-5472.CAN-17-0582` | |
+| WES | is_baseline | categorical | Baseline sample | Y, N, NA |
+| WES | intervention_description | string | Intervention description | |
+
+All extra fields are optional. In Labguru, the WGS form is titled **WG**.
+
+---
