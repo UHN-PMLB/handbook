@@ -119,14 +119,14 @@ Inventory records are the physical vials (stocks) banked for a model. Each vial 
 
 **Add individually**
 
-1. Open the model record and choose **Add Stock**.
+1. Open the model record, go to the **Stocks** tab, and choose **Add Stock**. You can also add a stock from its box in storage.
 2. Enter the stock name and set the stock type to **Vial**. Record the passage and collection protocol.
 3. Choose the box and position for the vial. Confirm the box and slot against the physical inventory before saving.
 4. Save and check the stock record against the inventory sheet. A stock added from a model record is linked to that model.
 
 **Bulk add**
 
-1. Download the Stocks template from **Storage → Stocks → Import**. <!-- TODO: Link the Stocks Excel template here once it is added to the handbook. -->
+1. Download the Stocks template from the [Stocks import page](https://ca.labguru.com/system/json_imports/new?class=System%3A%3AStorage%3A%3AStock) (**Storage → Stocks → Import**).
 2. Enter one row per vial and keep the column headers. Leave **Stock ID** blank for every new vial.
 3. Enter the existing model’s **SysID** in `Inventory item sysID` to link each vial to its model.
 4. Enter the exact **Box name** and numeric **Stock position**. A box name that doesn’t match an existing box can create a new one.
@@ -149,9 +149,19 @@ Use this when you have many cases, specimens, or models to add or change at once
 !!! note "Required columns"
     Required columns are marked with an asterisk in the template, and header notes explain what each column accepts.
 
+**Import pages** (log in to Labguru first):
+
+| Collection | Import page |
+| --- | --- |
+| Case | [PMLB_case import](https://ca.labguru.com/system/json_imports/new?class=Biocollections%3A%3AGeneric&collection_id=1) |
+| Specimen | [PMLB_specimen import](https://ca.labguru.com/system/json_imports/new?class=Biocollections%3A%3AGeneric&collection_id=2) |
+| Organoid | [PMLB_organoid import](https://ca.labguru.com/system/json_imports/new?class=Biocollections%3A%3AGeneric&collection_id=3) |
+| Xenograft | [PMLB_xenograft import](https://ca.labguru.com/system/json_imports/new?class=Biocollections%3A%3AGeneric&collection_id=10) |
+| Stocks | [Stocks import](https://ca.labguru.com/system/json_imports/new?class=System%3A%3AStorage%3A%3AStock) |
+
 ### Add new records
 
-1. Download the blank Excel template from the relevant collection (**⋯ → Import/Update** on the collection’s index page).
+1. Open the import page for the collection (see the table above, or **⋯ → Import/Update** on the collection’s index page) and download the blank Excel template.
 2. Enter one row per new record and keep the column headers. Leave **System ID** blank for new records.
 3. Enter the parent's exact **Name** or **SysID** in the parent column: `Parent PMLB_case` for specimens, `Parent PMLB_specimen` for models, `Parent PMLB_xenograft` for an XDO's source xenograft, and `Parent PMLB_organoid` for an ODX's source organoid.
 4. Import the file from the same page. Check the import summary and verify the IDs and parent links. When creating parent and child records in separate imports, check the parent import before starting the child import.
