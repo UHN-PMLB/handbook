@@ -13,6 +13,7 @@ Use it when preparing data to upload, to check that your file has the right colu
 | [`PMLB_organoid`](#pmlb_organoid) | Organoid model record |
 | [Organoid media](#organoid-media) | Organoid propagation records for each medium |
 | [`PMLB_xenograft`](#pmlb_xenograft) | Xenograft model record |
+| [Stocks](#stocks) | Physical vials banked from a specimen or model |
 | [Assays](#flow_assay) | Flow, growth, histology, pathogen, STR |
 | [Omics](#omics-rnaseq-wes-atac-wgs) | RNAseq, WES, ATAC, WGS |
 
@@ -220,6 +221,29 @@ Each medium has its own collection, for example **organoid propagation B39**, **
 | engraftment_material_status | No | string | Status | |
 | pubmed_ID | No | string | PubMed reference | |
 | certis_id | No | string | Vendor ID | |
+
+---
+
+## Stocks
+
+Each stock is one physical vial. **Collection** sets the record type (for example PMLB organoid, PMLB specimen, or a cell line), and **Content** selects the record the vial belongs to.
+
+### PMLB fields
+
+| Field | Required | Field Type | Input Hint | Permissible Values |
+|-------|----------|------------|------------|--------------------|
+| collection_protocol | Yes | categorical | Banking protocol. `PMLB_tmp` is the PMLB biobank and the most common choice | DNA_Geneaid, PMLBO, PMLB_tmp, RNA_Qiagen, snap_freezing_nitrogen, viable_cryopreservation |
+| passage_number | No | integer | Passage of the vial | |
+| note | No | text | Notes | |
+| inventory_type | No | categorical | What the vial holds | DNA, RNA, tissue |
+| frozen_by | No | categorical | Who froze the vial. Choose from the list or type a name | |
+| consumed_by | No | string | Who used up the vial | |
+| consumed_reason | No | categorical | Why the vial was used up | biobanking, distribution, expansion, failed_QC |
+
+### Standard Labguru fields
+
+- **Required:** Name, Content
+- **Optional:** Collection; Type (Tube, Package, Bottle, Vial, Slide, Envelope, Block, Other, Culture box); Concentration, Volume, and Weight (each with a unit and remarks); Units; Stock Color; Barcode; Expiry date; Lot; Owner; Stored/Frozen By; Stored/frozen on; Description
 
 ---
 
