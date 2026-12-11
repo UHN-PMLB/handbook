@@ -175,20 +175,6 @@ Each medium has its own collection, for example **organoid propagation B39**, **
 | p1_note … p10_note | No | categorical | Outcome of each passage | fail, success |
 | p1_ratio … p10_ratio | No | string | Split ratio from the previous passage (e.g. p0:p1 for `p1_ratio`) | |
 
-### Extra fields (O63 media only)
-
-<!-- TODO: Ask Guanqiao whether the O63 product fields are used. -->
-
-| Field | Required | Field Type | Input Hint | Permissible Values |
-|-------|----------|------------|------------|--------------------|
-| Manufacturer | Yes | categorical | Select from the list | |
-| Catalog number | Yes | string | Maximum 50 characters | |
-| Web page | No | string | Product link | |
-| Size | No | numeric | Amount, with a unit (e.g. Kg) | |
-| Units remarks | No | string | Notes on units | |
-| Price | No | numeric | Amount, with a currency | |
-| Description | No | text | Notes | |
-
 ---
 
 ## PMLB_xenograft
