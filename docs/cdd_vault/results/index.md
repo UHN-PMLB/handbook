@@ -11,12 +11,20 @@
 2. Under **Add Control Layout for Plate**, select your plate. Make sure it is the same name as the `Assay_Plate_Name` in your file, so the controls go on the right plate.
 3. Click wells to mark them as a **positive control**, **negative control**, or **reference molecule**. Click a row or column header to mark the whole row or column. In the layout from [the import example](../import_data/index.md#example), the negative controls are the DMSO wells in rows L to N of every second column.
 
+![384-well control layout with negative controls marked in rows L to N of columns 16, 18, 20, and 22](../images/control-layout.png)
+
+*Negative controls (blue) in rows L to N of every second column. `M` marks wells with a drug.*
+
 ## View readouts
 
 1. Scroll back up and select **View readouts**.
 2. Use **Customize your report** to change which columns are shown. See [Choose which values to show](#choose-which-values-to-show).
 
 ## Drug response curves
+
+![A dose-response curve with the 50% line crossing the curve at the IC50](../images/dose-response-curve.png)
+
+*A typical curve. The horizontal line marks 50%, and where it meets the curve is the IC50.*
 
 For each drug, CDD plots the **readout % negative control** against **Molecule 1 Concentration (uM)** and fits an S-shaped dose-response curve (a four-parameter Hill fit). The controls you assign set what counts as 100%, so assign them before reading the results.
 

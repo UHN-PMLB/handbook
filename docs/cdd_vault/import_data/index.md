@@ -71,6 +71,10 @@ Map each column to a CDD field. Set `file_name` to **Do not import**. Map the re
 | `Model` | Model (readout) |
 | `Passage` | Passage (readout) |
 
+![Mapping summary showing each column and the CDD field it maps to](../images/mapping-summary.png)
+
+*A saved mapping template. Your protocol name will be different from "Readout Lung".*
+
 When you map `Luminescence`, choose your protocol and readout definition. For a drug combination, put the second drug in `Compound2` and `Concentration2`.
 
 !!! tip "Save your template"
