@@ -48,9 +48,11 @@ In our protocols, the report usually shows readout % negative control, Molecule 
 
 ## Export to Excel
 
-1. Open the readouts you want: **View all readouts** in the protocol for every run, or **View readouts** in a single run.
-2. Use **Customize your report** to choose the columns. The export includes only the columns that are ticked.
-3. Select the molecules (or **all**), choose **Export**, and export to Excel.
+1. Use **Customize your report** to choose the columns. The export includes only the columns that are ticked.
+2. Export the readouts and choose Excel:
+    - **Every run:** on the protocol page, select **Export readouts for this protocol**.
+    - **One run:** open the run's **Run Details** and select **Export readouts**.
+    - **Selected molecules:** in the readout report, tick the molecules and select **Export**.
 
 Each row in the export is one well, so the curve values (such as IC50) repeat on every row for the same drug. If the plot column is ticked, each row also includes the curve image. Values CDD couldn't calculate appear as text, for example `(IC99 could not be calculated)`.
 

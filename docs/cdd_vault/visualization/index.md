@@ -35,10 +35,9 @@ Select the gear icon at the top left of the plot to:
 Select **PNG** or **PDF** at the top of the plot. In the **Download** window, you can:
 
 - Add a **Plot title**.
-- Rename the **X** and **Y** axis labels.
+- Rename the **X** and **Y** axis labels (for example, the concentration or % negative control labels).
 - Change the plot size, font sizes, and line weight.
 - Choose which **Legend labels** to show, and rename them by editing the text boxes.
-- Set the axis scale.
 - Choose whether to include the CDD logo.
 
 Then select **Download**.

@@ -66,14 +66,12 @@ Map each column to a CDD field. Set `file_name` to **Do not import**. Map the re
 | `Batch` | Batch Name |
 | `Compound1` | Molecule Name or Synonym |
 | `Concentration1` | Molecule 1 Concentration (uM) |
-| `Compound2` | Molecule Name or Synonym, as for `Compound1` (combinations only) |
+| `Compound2` | Molecule Name or Synonym (combinations only) |
 | `Concentration2` | Molecule 2 Concentration (uM) (combinations only) |
 | `Model` | Model (readout) |
 | `Passage` | Passage (readout) |
 
 When you map `Luminescence`, choose your protocol and readout definition. For a drug combination, put the second drug in `Compound2` and `Concentration2`.
-
-<!-- TODO: Confirm Compound2 maps the same way as Compound1. -->
 
 !!! tip "Save your template"
     Save the mapping template so you don't have to map the columns every time. If only one template applies, CDD selects it automatically.
@@ -92,7 +90,14 @@ When you map `Luminescence`, choose your protocol and readout definition. For a 
 
 Every uploaded file is listed under **Import Data**, with its date, project, and status (for example **Imported**).
 
-- **Failed import:** expand the file and select **Delete** (shown in red), then fix the file and upload it again.
-- **Replacing data that was already imported:** delete the run (or the readout) in the protocol first, then import the new file. Delete is only available once the imported data is removed.
+- **Import with errors or cancelled:** expand the file and select **Delete** (shown in red), then fix the file and upload it again.
+- **Replacing data that was already imported:** delete the run first, then import the new file.
 
-<!-- TODO: Add the steps to delete a run or readout. -->
+To delete a run:
+
+1. Go to **Explore Data → Protocols** and open your protocol.
+2. On the **Run Data** tab, select the run date.
+3. Open **Run Details** and select **Delete this run** on the left.
+
+!!! warning "Delete the run, not the protocol"
+    The protocol page also has **Delete this protocol**. That deletes the whole protocol with every run in it, not just yours.
