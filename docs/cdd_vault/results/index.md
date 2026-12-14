@@ -8,7 +8,7 @@
 ## Assign controls
 
 1. Open the run's **Run Details** tab.
-2. Under **Add Control Layout for Plate**, select your plate. It matches `Assay_Plate_Name` in your file.
+2. Under **Add Control Layout for Plate**, select your plate. Make sure it is the same name as the `Assay_Plate_Name` in your file, so the controls go on the right plate.
 3. Click wells to mark them as a **positive control**, **negative control**, or **reference molecule**. Click a row or column header to mark the whole row or column. In the layout from [the import example](../import_data/index.md#example), the negative controls are the DMSO wells in rows L to N of every second column.
 
 ## View readouts

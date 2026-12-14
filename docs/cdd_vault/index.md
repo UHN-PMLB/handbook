@@ -20,4 +20,5 @@
 | **Protocol** | An experiment type. It defines what is measured. |
 | **Readout definition** | One value measured in a protocol, such as luminescence. |
 | **Run** | One set of data imported into a protocol, identified by its date. |
+| **Plate** | A group of wells created from the `Assay_Plate_Name` in your import file. Control layouts are set per plate. |
 | **Control layout** | Which wells on a plate are controls. CDD uses them to calculate the percent of negative control. |

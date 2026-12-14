@@ -9,7 +9,7 @@ Each row is one well. Use these columns (see [Example](#example) below):
 | Column | What it holds |
 |--------|---------------|
 | `file_name` | The original raw file the data came from, for tracking. |
-| `Assay_Plate_Name` | The plate or experiment name used to group wells in CDD. |
+| `Assay_Plate_Name` | The plate or experiment name used to group wells in CDD. Must be unique (see below). |
 | `Assay_Plate_Well` | The well location, such as `C3` or `D10`. |
 | `Luminescence` | The raw plate-reader value for the well. |
 | `Batch` | `2` for drug wells (batch 002 in CDD). Leave blank for negative controls. |
@@ -21,6 +21,9 @@ Each row is one well. Use these columns (see [Example](#example) below):
 | `Model` | The standardized model ID, such as `XDO0379.TXO` or `EAC0052.TPO`. See the [Naming Convention](../../labguru/naming_convention/index.md). |
 | `Passage` | The passage of the organoid when tested. Leave blank if unknown. |
 | `Date` | The date of the assay. Leave blank if unknown. |
+
+!!! warning "Keep plate names unique"
+    CDD creates one plate for each `Assay_Plate_Name`, and you choose the plate by that name when you assign controls. If you test the same model again in a different run or on a different plate, give it a new name (for example, add the run or date) so the data doesn't get mixed up. Use names you will recognize later.
 
 ### From the plate reader to the import file
 
@@ -84,3 +87,12 @@ When you map `Luminescence`, choose your protocol and readout definition. For a 
     - **Conditions**: the file name, for example `CSC0421.TPO_p15`.
 3. If everything is green, select **Process File**.
 4. Commit the import if the records are accepted. Reject it if records are rejected, fix the file, and import again.
+
+## Fix or redo an import
+
+Every uploaded file is listed under **Import Data**, with its date, project, and status (for example **Imported**).
+
+- **Failed import:** expand the file and select **Delete** (shown in red), then fix the file and upload it again.
+- **Replacing data that was already imported:** delete the run (or the readout) in the protocol first, then import the new file. Delete is only available once the imported data is removed.
+
+<!-- TODO: Add the steps to delete a run or readout. -->
