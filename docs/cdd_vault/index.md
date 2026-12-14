@@ -131,4 +131,77 @@ When you map `Luminescence`, choose your protocol and readout definition.
 ### View readouts
 
 1. Scroll back up and select **View readouts**.
-2. Use **Customize your report** to change which columns are shown. You can also do this in the protocol.
+2. Use **Customize your report** to change which columns are shown. See [Choose which values to show](#choose-which-values-to-show).
+
+## Drug response curves
+
+For each drug, CDD plots the **readout % negative control** against **Molecule 1 Concentration (uM)** and fits an S-shaped dose-response curve (a four-parameter Hill fit). The controls you assign set what counts as 100%, so assign them before reading the results.
+
+### What the values mean
+
+We mostly use **IC50**. Turn on the other values when you need them.
+
+| Value | What it means |
+|-------|---------------|
+| **IC50 (uM)** | The concentration that reduces the signal to 50% of the negative control. A lower IC50 means a more potent drug. |
+| IC99 (uM) | The concentration that reduces the signal to 1% of the negative control. |
+| Area under the curve | The overall response across all tested doses. |
+| Hill slope | How steep the curve is. |
+| Maximum response (%) | The largest effect the fitted curve reaches. |
+
+!!! note "IC50 shown as \"> 200\""
+    A value such as `> 200` means the curve never dropped to 50% within the tested doses, so the IC50 is above the highest concentration tested.
+
+If a point or a curve fit looks wrong, see [Fix outliers and overrides](#fix-outliers-and-overrides).
+
+### Choose which values to show
+
+1. Go to **Explore Data → Protocols**, open your protocol, and select **View all readouts**.
+2. Select **Customize your report**.
+3. Under your readout (for example **Readout Colorectal**), tick the values you want to show and untick the ones you don't. Use **All** or **None** to change the whole section at once.
+4. Select **Update report** at the bottom.
+
+By default, the report shows readout % negative control, Molecule 1 Concentration, Model, IC50, IC99, Area under the curve, Hill slope, Maximum response, and the curve plot. Other useful options include **Passage**, **Run Date**, **R squared** (how well the curve fits), and the **IC50 CI** (confidence interval).
+
+## Visualize and export curves
+
+To compare curves, tick the molecules in the readout report and select **Launch Visualization**. The plot opens in **CDD Visualization**, with one curve per run. The legend lists each run by date.
+
+### Curve details
+
+The **Curve details** panel on the right shows one curve at a time. Use the arrows next to **Curve** to move between curves. For each curve it shows the molecule, batch, protocol, run, and the fitted values (IC50, IC99, EC50, Hill slope, R², minimum, maximum, curve class, and N).
+
+Under **Settings** in the panel, you can change the curve's color, marker, and line style. Tick **Hide curve** to remove it from the plot.
+
+### Fix outliers and overrides
+
+Select **Edit Outliers & Override** at the bottom of the panel. For the selected curve, you can:
+
+- **Override** the IC50, IC99, or EC50 instead of using the calculated value (**Do Not Override** keeps the calculated value).
+- Fix the curve's **Min**, **Max**, or **Slope** instead of using the **best fit**.
+- Add a **Comment** explaining the change.
+- **Hide** the curve.
+
+### Plot settings
+
+Select the gear icon at the top left of the plot to:
+
+- Switch to summary curves
+- Hide the grid, intercepts, or outliers
+- Show whiskers as standard deviation or SEM, or show individual replicates
+- Add an arbitrary line
+- Add a secondary axis from another protocol
+
+### Change labels and download the plot
+
+Select **PNG** or **PDF** at the top of the plot. In the **Download** window, you can:
+
+- Add a **Plot title**.
+- Rename the **X** and **Y** axis labels.
+- Change the plot size, font sizes, and line weight.
+- Choose which **Legend labels** to show, and rename them by editing the text boxes.
+- Choose whether to include the CDD logo.
+
+Then select **Download**.
+
+<!-- TODO: Confirm where the axis scale option is in the export options and how to use it. -->
