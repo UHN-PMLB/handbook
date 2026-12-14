@@ -2,6 +2,9 @@
 
 To compare curves, tick the molecules in the readout report and select **Launch Visualization**. The plot opens in **CDD Visualization**, with one curve per run. The legend lists each run by date.
 
+!!! note "One graph or one run"
+    Opening the visualization from **View all readouts** in the protocol puts every run on one graph. To see the graph for a single run, open that run first (see [Open the readout](../results/index.md#open-the-readout)), select **View readouts**, and launch the visualization from there.
+
 ## Curve details
 
 The **Curve details** panel on the right shows one curve at a time. Use the arrows next to **Curve** to move between curves. For each curve it shows the molecule, batch, protocol, run, and the fitted values (IC50, IC99, EC50, Hill slope, R², minimum, maximum, curve class, and N).
