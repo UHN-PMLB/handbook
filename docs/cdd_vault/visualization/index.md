@@ -1,6 +1,6 @@
 # Visualize and export curves
 
-To compare curves, tick the molecules in the readout report and select **Launch Visualization**. The plot opens in **CDD Visualization**, with one curve per run. The legend lists each run by date.
+To compare curves, tick the molecules in the readout report and select **Launch Visualization**. You can also click a single curve in the readout report to open it. The plot opens in **CDD Visualization**, with one curve per run. The legend lists each run by date.
 
 !!! note "One graph or one run"
     Opening the visualization from **View all readouts** in the protocol puts every run on one graph. To see the graph for a single run, open that run first (see [Open the readout](../results/index.md#open-the-readout)), select **View readouts**, and launch the visualization from there.
@@ -38,8 +38,7 @@ Select **PNG** or **PDF** at the top of the plot. In the **Download** window, yo
 - Rename the **X** and **Y** axis labels.
 - Change the plot size, font sizes, and line weight.
 - Choose which **Legend labels** to show, and rename them by editing the text boxes.
+- Set the axis scale.
 - Choose whether to include the CDD logo.
 
 Then select **Download**.
-
-<!-- TODO: Confirm where the axis scale option is in the export options and how to use it. -->

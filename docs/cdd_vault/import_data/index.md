@@ -63,14 +63,14 @@ Map each column to a CDD field. Set `file_name` to **Do not import**. Map the re
 | `Batch` | Batch Name |
 | `Compound1` | Molecule Name or Synonym |
 | `Concentration1` | Molecule 1 Concentration (uM) |
-| `Compound2` | Molecule 2 (combinations only) |
+| `Compound2` | Molecule Name or Synonym, as for `Compound1` (combinations only) |
 | `Concentration2` | Molecule 2 Concentration (uM) (combinations only) |
 | `Model` | Model (readout) |
 | `Passage` | Passage (readout) |
 
 When you map `Luminescence`, choose your protocol and readout definition. For a drug combination, put the second drug in `Compound2` and `Concentration2`.
 
-<!-- TODO: Confirm the exact CDD field names for Compound2 and Concentration2 in the mapping list. -->
+<!-- TODO: Confirm Compound2 maps the same way as Compound1. -->
 
 !!! tip "Save your template"
     Save the mapping template so you don't have to map the columns every time. If only one template applies, CDD selects it automatically.

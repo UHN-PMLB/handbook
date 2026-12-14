@@ -44,15 +44,13 @@ If a point or a curve fit looks wrong, see [Fix outliers and overrides](../visua
 3. Under your readout (for example **Readout Colorectal**), tick the values you want to show and untick the ones you don't. Use **All** or **None** to change the whole section at once.
 4. Select **Update report** at the bottom.
 
-By default, the report shows readout % negative control, Molecule 1 Concentration, Model, IC50, IC99, Area under the curve, Hill slope, Maximum response, and the curve plot. Other useful options include **Passage**, **Run Date**, **R squared** (how well the curve fits), and the **IC50 CI** (confidence interval).
+In our protocols, the report usually shows readout % negative control, Molecule 1 Concentration, Model, IC50, IC99, Area under the curve, Hill slope, Maximum response, and the curve plot. Other useful options include **Passage**, **Run Date**, **R squared** (how well the curve fits), and the **IC50 CI** (confidence interval).
 
 ## Export to Excel
 
 1. Open the readouts you want: **View all readouts** in the protocol for every run, or **View readouts** in a single run.
 2. Use **Customize your report** to choose the columns. The export includes only the columns that are ticked.
-3. Select the molecules (or **all**) and choose **Export**.
+3. Select the molecules (or **all**), choose **Export**, and export to Excel.
 
 Each row in the export is one well, so the curve values (such as IC50) repeat on every row for the same drug. If the plot column is ticked, each row also includes the curve image. Values CDD couldn't calculate appear as text, for example `(IC99 could not be calculated)`.
-
-<!-- TODO: Confirm the export format options (Excel, CSV) and the default file name. -->
 
