@@ -1,0 +1,47 @@
+# View results
+
+## Open the readout
+
+1. Go to **Explore Data → Protocols** and open your protocol.
+2. Select the run date you used. If several runs share a date, use the conditions you entered to find yours.
+
+## Assign controls
+
+1. Open the run's **Run Details** tab.
+2. Under **Add Control Layout for Plate**, select your plate. It matches `Assay_Plate_Name` in your file.
+3. Click wells to mark them as a **positive control**, **negative control**, or **reference molecule**. Click a row or column header to mark the whole row or column.
+
+## View readouts
+
+1. Scroll back up and select **View readouts**.
+2. Use **Customize your report** to change which columns are shown. See [Choose which values to show](#choose-which-values-to-show).
+
+## Drug response curves
+
+For each drug, CDD plots the **readout % negative control** against **Molecule 1 Concentration (uM)** and fits an S-shaped dose-response curve (a four-parameter Hill fit). The controls you assign set what counts as 100%, so assign them before reading the results.
+
+### What the values mean
+
+We mostly use **IC50**. Turn on the other values when you need them.
+
+| Value | What it means |
+|-------|---------------|
+| **IC50 (uM)** | The concentration that reduces the signal to 50% of the negative control. A lower IC50 means a more potent drug. |
+| IC99 (uM) | The concentration that reduces the signal to 1% of the negative control. |
+| Area under the curve | The overall response across all tested doses. |
+| Hill slope | How steep the curve is. |
+| Maximum response (%) | The largest effect the fitted curve reaches. |
+
+!!! note "IC50 shown as \"> 200\""
+    A value such as `> 200` means the curve never dropped to 50% within the tested doses, so the IC50 is above the highest concentration tested.
+
+If a point or a curve fit looks wrong, see [Fix outliers and overrides](../visualization/index.md#fix-outliers-and-overrides).
+
+### Choose which values to show
+
+1. Go to **Explore Data → Protocols**, open your protocol, and select **View all readouts**.
+2. Select **Customize your report**.
+3. Under your readout (for example **Readout Colorectal**), tick the values you want to show and untick the ones you don't. Use **All** or **None** to change the whole section at once.
+4. Select **Update report** at the bottom.
+
+By default, the report shows readout % negative control, Molecule 1 Concentration, Model, IC50, IC99, Area under the curve, Hill slope, Maximum response, and the curve plot. Other useful options include **Passage**, **Run Date**, **R squared** (how well the curve fits), and the **IC50 CI** (confidence interval).
