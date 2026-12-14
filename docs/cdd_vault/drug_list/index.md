@@ -17,9 +17,7 @@ Register each drug as a molecule before importing plate data, so CDD can match t
 
 ## Get batch 002
 
-Drug wells use batch `002`.
-
-<!-- TODO: Confirm whether the Batch column in the data file is entered as 2 or 002. -->
+Drug wells use batch `002`. In your data file, enter it as `2` in the `Batch` column.
 
 1. Go to **Explore Data → Molecules** and search for the drug.
 2. Open the molecule and go to its **Batches** tab.

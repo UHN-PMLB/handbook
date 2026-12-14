@@ -4,7 +4,7 @@
 
 Name the Excel file `PMLBID_p#`, using the model ID and passage, for example `CSC0421.TPO_p15`. Use `Pn` if the passage is unknown.
 
-Each row is one well. Use these columns:
+Each row is one well. Use these columns (see [Example](#example) below):
 
 | Column | What it holds |
 |--------|---------------|
@@ -12,7 +12,7 @@ Each row is one well. Use these columns:
 | `Assay_Plate_Name` | The plate or experiment name used to group wells in CDD. |
 | `Assay_Plate_Well` | The well location, such as `C3` or `D10`. |
 | `Luminescence` | The raw plate-reader value for the well. |
-| `Batch` | The drug batch (usually 002). Leave blank for negative controls. |
+| `Batch` | `2` for drug wells (batch 002 in CDD). Leave blank for negative controls. |
 | `Compound1` | The main drug in the well. |
 | `Concentration1` | The concentration of `Compound1`. |
 | `Compound2` | The second drug for a combination treatment. Leave blank for single drugs. |
@@ -21,6 +21,31 @@ Each row is one well. Use these columns:
 | `Model` | The standardized model ID, such as `XDO0379.TXO` or `EAC0052.TPO`. See the [Naming Convention](../../labguru/naming_convention/index.md). |
 | `Passage` | The passage of the organoid when tested. Leave blank if unknown. |
 | `Date` | The date of the assay. Leave blank if unknown. |
+
+### From the plate reader to the import file
+
+The plate reader gives a file laid out like the plate: rows `A` to `P`, columns `1` to `24`, with one luminescence value per well. The import file lists the same wells as rows instead. Layouts can differ between experiments, so check your plate map.
+
+1. Find your block of wells. The plate name is written above it (for example `CSC.421`), and becomes `Assay_Plate_Name`. One plate can hold blocks for more than one model, so copy only the wells for yours.
+2. Make one row per well. `Assay_Plate_Well` is the row letter plus the column number (for example `C15`), and `Luminescence` is the value in that well.
+3. Fill in the drug, `Batch`, and `Concentration1` for each well from your plate map. Leave them blank for the DMSO control wells.
+4. Use the raw values, not the **Normalized data** block below the plate. CDD normalizes the data using the controls you assign.
+
+### Example
+
+In this layout, each drug fills two columns of the block. The first 21 wells (`C15` to `N15`, then `C16` to `K16`) hold the doses from highest to lowest, and the last three wells (`L16` to `N16`) are DMSO controls.
+
+| Assay_Plate_Well | Luminescence | Batch | Compound1 | Concentration1 | Co-treatment | Model | Passage | Date |
+|---|---|---|---|---|---|---|---|---|
+| C15 | 24155 | 2 | 5-fluorouracil | 199.9547 | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+| D15 | 54595 | 2 | 5-fluorouracil | 126.1686 | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+| … | | | | | | | | |
+| K16 | 272515 | 2 | 5-fluorouracil | 0.01488888 | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+| L16 | 241175 | | | | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+| M16 | 245173 | | | | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+| N16 | 260810 | | | | DMSO | CSC0421.TPO | 15 | 4/30/2026 |
+
+Every row also has the same `file_name` and `Assay_Plate_Name` (`CSC.421`). This file would be saved as `CSC0421.TPO_p15`.
 
 ## Upload the file
 
@@ -38,10 +63,14 @@ Map each column to a CDD field. Set `file_name` to **Do not import**. Map the re
 | `Batch` | Batch Name |
 | `Compound1` | Molecule Name or Synonym |
 | `Concentration1` | Molecule 1 Concentration (uM) |
+| `Compound2` | Molecule 2 (combinations only) |
+| `Concentration2` | Molecule 2 Concentration (uM) (combinations only) |
 | `Model` | Model (readout) |
 | `Passage` | Passage (readout) |
 
-When you map `Luminescence`, choose your protocol and readout definition.
+When you map `Luminescence`, choose your protocol and readout definition. For a drug combination, put the second drug in `Compound2` and `Concentration2`.
+
+<!-- TODO: Confirm the exact CDD field names for Compound2 and Concentration2 in the mapping list. -->
 
 !!! tip "Save your template"
     Save the mapping template so you don't have to map the columns every time. If only one template applies, CDD selects it automatically.
