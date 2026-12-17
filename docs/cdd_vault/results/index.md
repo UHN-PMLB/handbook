@@ -40,7 +40,7 @@ We mostly use **IC50**. Turn on the other values when you need them.
 | Hill slope | How steep the curve is. |
 | Maximum response (%) | The largest effect the fitted curve reaches. |
 
-!!! note "IC50 shown as \"> 200\""
+!!! note "IC50 shown as "> 200""
     A value such as `> 200` means the curve never dropped to 50% within the tested doses, so the IC50 is above the highest concentration tested.
 
 If a point or a curve fit looks wrong, see [Fix outliers and overrides](../visualization/index.md#fix-outliers-and-overrides).
