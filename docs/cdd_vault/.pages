@@ -1,0 +1,10 @@
+title: CDD Vault
+
+nav:
+    - Home: index.md
+    - setup
+    - drug_list
+    - import_data
+    - results
+    - visualization
+    - ...
